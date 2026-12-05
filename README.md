@@ -11,12 +11,12 @@ I first ran with pacing lights at an indoor meet and thought they were awesome. 
 On a 400 m repeat, I’d want it to tell me when to go and give me someone to race, even when I’m working out alone. I could keep my eyes on the lights and focus on running the 400 instead of looking down at my watch. On a tempo run, I’d want it to keep me on pace for miles.
 
 
-
 [Assembly STEP](CAD/PaceBot-Assembly.step) · [FreeCAD assembly](CAD/PaceBot-Assembly.FCStd) · [Original FreeCAD mounts](CAD/Original-Mounts.FCStd) · [Build journal](JOURNAL.md)
 
-## Wiring
 
-![Stock radio throttle, ESP32 steering, line sensor, voltage regulator, and rear LED connections](docs/images/wiring.png)
+## Wiring Mermaid chart
+<img width="3868" height="555" alt="wiring" src="https://github.com/user-attachments/assets/52a83c81-eada-4e86-85dd-abb4d20e8e4b" />
+
 
 ## Bill of materials
 
@@ -41,5 +41,3 @@ On a 400 m repeat, I’d want it to tell me when to go and give me someone to ra
 | **Total** | | | **223.82** |
 
 
-## Mermaid chart
-<img width="3868" height="555" alt="wiring" src="https://github.com/user-attachments/assets/52a83c81-eada-4e86-85dd-abb4d20e8e4b" />
