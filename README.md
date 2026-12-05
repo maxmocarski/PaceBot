@@ -4,4 +4,4 @@ Robot pacer that mimics LED track pacing systems for less money
 
 
 Mermaid chart
-<img width="1600" height="850" alt="assembly" src="https://github.com/user-attachments/assets/8733f1b0-971f-4fba-be17-2f78f7e8ad27" />
+<img width="3868" height="555" alt="wiring" src="https://github.com/user-attachments/assets/52a83c81-eada-4e86-85dd-abb4d20e8e4b" />
