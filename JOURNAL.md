@@ -201,7 +201,6 @@ started on the CAD models for the individual lights. I at first was thinking to 
 
 ![](https://fabricate.hackclub-assets.com/88cee2997e5286017342b5167aac79f05869d470f471b34cda31877518bb2cef/image-png/Screenshot%202026-12-05%20001247.png)
 ![](https://fabricate.hackclub-assets.com/ed2411603c350e881dd6642cfa5674d098ae226d220fec9bab256648d03bf2f3/image-png/Screenshot%202026-12-05%20001252.png)
-
 **Total time spent: 5h**
 
 # December 4, 2026: Contintuation of the Pace Robot and Lights
@@ -210,6 +209,7 @@ started on the CAD models for the individual lights. I at first was thinking to 
 Ok so i have decided to go back to the origonal idea for now, I spent some time thinking about it and the pace robot will be cool and it might even be comperable in price to the lights, allthough I am not 100% sure, I will ask me teacher on Monday for some advice and the track coaches for thier 2 cents. For now I will just try and do both at the same time, therefore I will split this journal into 2 sections; Pace Bot and Pace Lights.
 
 ### PaceBot
+
 # What was done
 For pacebot I finalized the BOM, I knwo what I need for it and I double checked that I have everything. I realzied the LED lights are a little small, but bright lgihts arenet needed when you are following a car. I also finalized the wiring mapping it out using a mermaid diagram. I used AI to check the Voltages and I did a manual check to see if the regulator I put on the BOM was comaptable, which it was, I am highlighting this because it took a long time to find a actaul schematic that explictly said that it woudl make the correct voltage for the ESP32 Wroom (5v).
 
