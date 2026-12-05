@@ -1,8 +1,6 @@
 # PaceBot
-Robot pacer that mimics LED track pacing systems for less money
-# PaceBot
 
-Robot pacer that mimics LED track pacing systems for less money.
+Robot pacer that replaced high-end expenseive LED track pacing systems for less money.
 
 ## Why I want to build PaceBot
 
