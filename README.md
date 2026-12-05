@@ -10,7 +10,7 @@ I first ran with pacing lights at an indoor meet and thought they were awesome. 
 
 On a 400 m repeat, I’d want it to tell me when to go and give me someone to race, even when I’m working out alone. I could keep my eyes on the lights and focus on running the 400 instead of looking down at my watch. On a tempo run, I’d want it to keep me on pace for miles.
 
-![PaceBot assembly with the electronics cover fitted and removed. The chassis and electronics are approximate placement models.](docs/images/assembly.png)
+
 
 [Assembly STEP](CAD/PaceBot-Assembly.step) · [FreeCAD assembly](CAD/PaceBot-Assembly.FCStd) · [Original FreeCAD mounts](CAD/Original-Mounts.FCStd) · [Build journal](JOURNAL.md)
 
