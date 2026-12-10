@@ -3,7 +3,7 @@ title: "PaceBot"
 github: "https://github.com/maxmocarski/PaceBot"
 description: "Pacebot will be an autonomous pacing robot designed for 400m outdoor running tracks to pace runners in workouts and maybe even races. Currently, many pro runners use TrackPacer or Phantom Pacer, which is a light rail around the inner circle of a track with over 12,000 lights that light up at a specific set pace, giving them a perfect pacer at whatever pace they need without any human error. Unfortunately, these systems are shockingly expensive, as there is a lot of material and they are specialized for every track. Not all tracks are made the same; some have longer straights, some have shorter straights, with the light rings being $15,000 to $25,000 depending on track size and brand. Some elite tracks even opt for renting the pace lights for one or two meets a year. My robot allows runners to cheaply get their own running lights improving workouts and races without the need to spend thosands to do so."
 created_at: "2026-12-01"
-total_time: "24h 30m"
+total_time: "28h"
 ---
 
 # December 1, 2026: Got the base plan down and the parts list together
@@ -208,3 +208,34 @@ I decided to just go and hand draw them, its easier for me beacuse I know what p
 ![](https://fabricate.hackclub-assets.com/3972d49eee1ead5eab1344d188d1e513f99bbb5b3653b2fd2485b006495f7542/image-jpeg/IMG_4646.jpg)
 
 **Total time spent: 3h**
+
+# December 7, 2026: BOM Pacebot
+<!-- fabricate:entry 5157 -->
+
+## Todays Overview:
+Re-did the BOM for pace bot, I learned that ordering from one place decreases the cost of shipping and so I re did the BOM so it would lower the cost of shipping, I then added the Hall effect to the BOM which I did yesterday. Took a while to find the right parts again unfortunately some substitutions has to be made.
+https://docs.google.com/spreadsheets/d/1_GIZoX3ZbRk-uZIJ3zdek55WloswfTGbniKmXISMEYM/edit?usp=sharing
+I continues with the schematic drawign but i got cut short, this sechmatic is the PacerRobot so far.
+![](https://fabricate.hackclub-assets.com/427affbc11d8394b81452ccbd7de18250225c6e9038955272bb19581de8e4eb9/image-jpeg/Untitled%20design.jpg)
+
+**Total time spent: 1h 30m**
+
+# December 8, 2026: Furfulling goals
+<!-- fabricate:entry 5519 -->
+
+## Todays overview
+Today I jsut finished up the Pacebot schematic.
+
+## The process 
+Had to make multiple schematics again. As always I made my first one sloppy, not worring abotu line straightness or very good organization, the goal is to connect everything so that it would work. Although once I started to try to refine it with my second draft, the ESP was in an odd place, and i had to restart, and on the third draft the same thing happend, with me getting around a third though and again having to restart. On the fianl draft (Image 3) I got the ESP orentaion and position correct and was able to hook up all of the wires in a somewhat organized way, there is still some jumbo, but nothing that is unreadable or indecipherable.
+
+## Goals
+CAD CAD CAD!!!
+Fix the Cad model for pacecar add hall effect sensor, plus add the RC car into the workspace to hone in where everything goes and especially where to place the magents and hall effect sensor. Also add a light bar to house the LEDS, instead of using a permanent glue, incase I want to move them around/take them out later.
+Fix/redo CAD model for pacelights (adding new stuff)- better light cup, more stable and pritable base, better walls, fix the problem that the case might open up by accident due to it getting knocked over.
+
+![](https://fabricate.hackclub-assets.com/de892476af60486c1b9e9eef15aba3824af146e472aaf4f3aeeb61e3eac0b278/image-jpeg/Untitled%20design%20%283%29.jpg)
+![](https://fabricate.hackclub-assets.com/1056015234a91199e558ddbaadc8d0f428a2a1e752b117e239ffb5073d33d7c2/image-jpeg/Untitled%20design%20%282%29.jpg)
+![](https://fabricate.hackclub-assets.com/31cb61770d6cc30680af594c62fe2555b1697384646b03bca6b8366750646732/image-jpeg/Untitled%20design%20%281%29.jpg)
+
+**Total time spent: 2h**
