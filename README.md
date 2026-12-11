@@ -15,6 +15,17 @@ On a 400 m repeat, I’d want it to tell me when to go and give me someone to ra
 ## Wiring Mermaid chart
 <img width="3868" height="555" alt="wiring" src="https://github.com/user-attachments/assets/52a83c81-eada-4e86-85dd-abb4d20e8e4b" />
 
+## CAD
+
+Open [PaceBot 1.3 in FreeCAD](CAD/PaceBot-1.3.FCStd) to edit the body, wheel layout, stock chassis reference, and angled rear light bar. The [1.3 STEP assembly](CAD/PaceBot-1.3.step) is for viewing in other CAD tools. The older [electronics assembly](CAD/PaceBot-Assembly.FCStd) and [original mount designs](CAD/Original-Mounts.FCStd) are still available.
+
+| Prototype print | How it fits |
+|---|---|
+| [Wheel magnet carrier](CAD/WheelMagnetCarrier.stl) | Fits against the inside face of the right rear wheel. Four 5 × 2 mm discs sit 90° apart on a 12 mm radius. The ring has a 32 mm outside diameter and a 16 mm center opening. Bond the ring and magnets after checking hub and suspension clearance. |
+| [Hall sensor mount](CAD/HallSensorMount.stl) | The two slotted M3 holes allow adjustment toward the magnet faces. Dry-fit the bracket, sensor and wiring before choosing a chassis attachment point. Secure the sensor in its open seat after checking all four pulses. |
+| [Rear light bar](CAD/RearLightBar.stl) | Five top-loading channels on the angled bar fit the nominal 9.14 × 3.56 mm sequin outline. Wire exits sit above the channels. Two M3 clearance holes are spaced 90 mm apart. Check the board width, wire exit, and a removable top restraint before running. Check access behind the body for washers and nuts. |
+
+The perfboard is modeled as a 50 × 70 mm envelope. The body is a transparent exterior reference. The battery, board and sensor positions show intended placement. The rear LED footprint comes from the [Adafruit PCB drawing](https://github.com/adafruit/Adafruit-LED-Sequin-PCB). Verify board supports, wheel clearance through suspension travel, and sensor alignment on the actual car before drilling or printing final parts.
 
 ## Bill of materials
 
