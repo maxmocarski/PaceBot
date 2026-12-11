@@ -2,17 +2,21 @@ Part,Type,Quantity,Unit price (USD),Line total (USD),Link,Vendor,Funding,Notes
 "LaTrax Rally 1/18 4WD, model 75054-5",Local store,1,119.95,119.95,https://www.parkflyers.com/collections/rc-toys/products/rally-1-18-scale-4wd-car?wd-car,Parkflyers r/c,Grant,"This is the base of the pacebot, i did my reacserch , it is cheaper to get this then to 3-d print the car, and buy all the parts indivually."
 "Traxxas Connector, Power tap",Part,1,9.00,9.00,https://www.amazon.com/gp/product/B09J85X51D/ref=ewc_pr_img_2?smid=AZC10Z4SLMKX9&psc=1,Amazon,Grant,Draws power from the car battery for the added electronics.
 JST-RCY Connector,Part,1,6.00,6.00,https://www.amazon.com/Silicone-Connector-SIM-NAT-Connectors/dp/B07R4YBXYX/ref=sr_1_4?crid=5GRMXRJ40FSY&dib=eyJ2IjoiMSJ9.VHOOS5WzNc_wO_nPTHAYnyLn0MS6G-tZWbt88Lb5TS-ni6TZ1pJM1Kg6YbpVZJW1Kmnbqrwt9r0AnivC0uqRcmH13E4koluUjBMNEVsdzvkO6yHtxBTQFYhbcw0V4WfGMKhNjK9P5-_vkIB6T_QvBcWBEIGNIs-SE24DK2bn-mWuWiw7eaDrfxSJlNkjg3llo-94TwKWUB9ff5Yrmv41aTETjv4jAtJlkvwHMSrIirw.mRU1R0UlACopRi3UXm4EEW0gi281DlheG29kfyFqeu0&dib_tag=se&keywords=JST-RCY+Connector+Set+w%2F+Wires+%28Male+%26+Female+%2F+20AWG+%2F+1+Pair&nsdOptOutParam=true&qid=1796186299&sprefix=jst-rcy+connector+set+w%2F+wires+male+%26+female+%2F+20awg+%2F+1+pair%2Caps%2C202&sr=8-4,Amazon,Grant,Lets me unplug the regulator from the car’s power tap.
-"5V, 1A Step-Up/Step-Down Voltage Regulator",Part,1,9.95,9.95,https://www.pololu.com/product/4083,Pololu,Grant,to step down for the ESP32
-LED Sequins,Part,1,5.15,5.15,https://www.jameco.com/z/1756-Adafruit-Industries-Adafruit-LED-Sequins-Emerald-Green-Pack-of-5_2506607.htm,Jameco,Grant,Provide five green rear-facing lights the runner can follow.
-MOSFET Driver,Part,1,3.95,3.95,https://www.adafruit.com/product/5648,Adafruit,Grant,Lets the ESP32 switch all five rear lights together.
-Perma-Proto Half-sized protoboard,Part,1,4.50,4.50,https://www.adafruit.com/product/1609,Adafruit,Grant,Holds the soldered power and lighting connections on the car.
-"Pololu QTRX-HD-07RC line sensor, #4307",Part,1,14.05,14.05,https://www.pololu.com/product/4307,Pololu,Grant,Detects the edge of the white lane stripe so the ESP32 can steer through straights and curves.
-ESP32 ESP-WROOM-32,Part,1,8.99,8.99,https://www.amazon.com/AITRIP-ESP-WROOM-32-Development-Microcontroller-Compatible/dp/B0DF2YJSHN/ref=sr_1_3?dib=eyJ2IjoiMSJ9.DYl5FpFTY5DUQeuF3jHYbqAnyu0pWLzJB5xijzRTXJIhj1uUnjGrxRbiEKokxys9dGXdl606M_v3Wm-vHlSAZVnUNYN8Xe-ms-25XclcDDEdAYFGsmO8MOyl0pupOly7ArDas3WtDZSF4aAppYUNFvAzF-sKpwHDoUx2-kGrky-yCDOWbaxdhUWKyStowxmyB_IGI7HFvDjVb3HENYqfzc4VHwJGSWL7VGqNc8EFCkw.xJFKFGp8ZSzPP3BH7PlPA-vLWXdECav8RThr43v_WnM&dib_tag=se&keywords=ESP32-DevKitC-32E%2B1%2Bpack&qid=1796185933&sr=8-3&th=1,Amazon,Grant,control lights and line trckign and servos
-M3 screws,Part,1,0.00,0.00,,,Paying myself,
-M3 nut,Part,1,0.00,0.00,,,Paying myself,
-M3 standoffs,Part,1,0.00,0.00,,,Paying myself,
 Heatshrink,Part,1,0.00,0.00,,,Paying myself,
 Soldering iron + materials,Part,1,0.00,0.00,,,Already own,
-all tax,Tax or fee,1,11.30,11.30,,,Grant,
-all shipping,Shipping,1,30.98,30.98,,,Grant,
-Total,,,,223.82,,,,
+"N35 neodymium disc magnets, 5 × 2 mm",Part,1,6.99,6.99,https://www.amazon.com/dp/B0GXZ5HBDC?plpRedirect=mhFallback&ref=clp_hp_h_pc&th=1,Amazon,Grant,
+ESP32-WROOM-32U ESP32 DevKitC V4 Dev Board with Antenna,Part,1,12.99,12.99,https://www.amazon.com/dp/B0FPF2SHBD?plpRedirect=mhFallback&ref=clp_hp_h_pc,Amazon,Grant,
+Pololu QTRX-HD-07RC line sensor,Part,1,14.05,14.05,https://www.pololu.com/product/4307,Pololu,Grant,
+10 Pcs 5x7CM FR4 Double Side Prototype PCB,Part,1,6.99,6.99,https://www.amazon.com/dp/B0DQBXGP88?plpRedirect=mhFallback&ref=clp_hp_h_pc,Amazon,Grant,
+"Pololu 5 V, 1 A step-up/step-down regulator",Part,1,9.95,9.95,https://www.pololu.com/product/4083,Pololu,Grant,
+TI DRV5033AJQLPG Hall-effect wheel sensor,Part,1,1.01,1.01,https://www.digikey.com/en/products/detail/texas-instruments/DRV5033AJQLPG/5031905,DigiKey,Grant,
+3-pin JST-XH-compatible cable pair,Part,1,0.95,0.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/4873/13922054,DigiKey,Grant,
+.1uf Ceramic capacitor,Part,1,0.93,0.93,https://www.digikey.com/en/products/detail/vishay-beyschlag-draloric-bc-components/K104K15X7RH53H5G/13279841,DigiKey,Grant,
+MOSFET driver,Part,1,3.95,3.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/5648/17282414,DigiKey,Grant,
+Green LED sequins,Part,1,3.95,3.95,https://www.digikey.com/en/products/detail/adafruit-industries-llc/1756/5774406,DigiKey,Grant,
+Power Toggle Switch,Part,1,3.08,3.08,https://www.digikey.com/en/products/detail/e-switch/100SP1T1B1M1QEH/378819,DigiKey,Grant,
+Momentary button switch,Part,1,0.35,0.35,https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/B3F-1000/33150,DigiKey,Grant,
+Aluminum Capacitors+Resistors,Part,1,0.00,0.00,,,Already own,
+Shipping,Shipping,1,25.43,25.43,,,Grant,
+Taxes,Tax or fee,1,14.26,14.26,,,Grant,
+Total,,,,239.83,,,,
