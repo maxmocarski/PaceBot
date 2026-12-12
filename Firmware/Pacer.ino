@@ -1,6 +1,7 @@
 // LaTrax Rally, classic ESP32-WROOM-32. Arduino-ESP32 3.x.
 // Install QTRSensors 4.x by Pololu. ESC stays on stock radio channel 2.
 #include <Arduino.h>
+#include "Wheel_calc.h"
 #include <Preferences.h>
 #include <QTRSensors.h>
 #include <algorithm>
@@ -26,6 +27,93 @@ bool calibrated = false, havePaint = false, haveTrack = false, telemetry = false
 bool pwmOK = false, storageOK = false, armed = false, lost = false;
 unsigned long lastGood = 0, lastFrame = 0, lastPrint = 0;
 int steering = centerUs;
+
+constexpr int hallPin=21; // proposed GPIO, verify against final wiring
+Wheel wheel;
+portMUX_TYPE wheelLock=portMUX_INITIALIZER_UNLOCKED;
+bool rolling=false;
+
+void IRAM_ATTR hallEdge() {
+  portENTER_CRITICAL_ISR(&wheelLock);
+  wheel.pulse(micros());
+  portEXIT_CRITICAL_ISR(&wheelLock);
+}
+
+Wheel readWheel() {
+  portENTER_CRITICAL(&wheelLock);
+  wheel.expire(micros());
+  Wheel copy=wheel;
+  portEXIT_CRITICAL(&wheelLock);
+  return copy;
+}
+
+RollCheck rolls;
+MotionWatch watch;
+bool wheelCalibrated=false;
+bool enteringDistance=false;
+unsigned inputMeters=0;
+
+void wheelCommand(char key) {
+  if (armed || watch.enabled) { Serial.println("Disarm steering and turn m off first."); return; }
+  if (key=='d') {
+    if (rolling || rolls.first) { Serial.println("Cancel with r first."); return; }
+    enteringDistance=true;
+    inputMeters=0;
+    Serial.println("Enter whole meters (5-400) and newline.");
+    return;
+  }
+  if (key=='c') {
+    if (!rolling) { Serial.println("Start a roll with b or u."); return; }
+    Wheel trial=readWheel();
+    if (trial.active) { Serial.println("Stop for half a second, then retry c."); return; }
+    RollCheck pending=rolls;
+    auto status=pending.submit(trial);
+    portENTER_CRITICAL(&wheelLock);
+    bool changed=wheel.count!=trial.count;
+    if (!changed && status==RollCheck::ACCEPT) {
+      wheel.configure(pending.result);
+      wheel.reset();
+    }
+    portEXIT_CRITICAL(&wheelLock);
+    if (changed) { Serial.println("Wheel moved. Retry c when stationary."); return; }
+    rolls=pending;
+    rolling=false;
+    switch(status) {
+      case RollCheck::INVALID: Serial.println("Invalid count or noisy pulses. Restart both rolls."); return;
+      case RollCheck::REPEAT:
+        Serial.printf("First %.3f mm. Repeat with %c then c.\n",rolls.first*1000,rolls.wear?'u':'b'); return;
+      case RollCheck::MISMATCH: Serial.println("Rolls differ by over 1%. Restart both."); return;
+      case RollCheck::TOO_LARGE: Serial.println("Over 2% drift. Inspect wheel and recalibrate with b."); return;
+      case RollCheck::ACCEPT: break;
+    }
+    wheelCalibrated=true;
+    bool saved=storageOK && settings.putFloat("wheel_m",rolls.result)==sizeof(float);
+    Serial.printf("Wheel %.3f mm (%s)\n",rolls.result*1000,saved?"saved":"RAM only");
+    return;
+  }
+  if (key!='r') {
+    if (rolling) { Serial.println("Finish with c or cancel with r."); return; }
+    if (key=='u' && !wheelCalibrated) { Serial.println("Calibrate with b first."); return; }
+    if (rolls.first && rolls.wear!=(key=='u')) { Serial.println("Repeat same mode or cancel with r."); return; }
+    rolls.wear=key=='u';
+  } else rolls.first=0;
+  portENTER_CRITICAL(&wheelLock);
+  wheel.reset();
+  portEXIT_CRITICAL(&wheelLock);
+  rolling=key!='r';
+  if (rolling) Serial.printf("Roll forward %u m, stop for 0.5 s, then c.\n",rolls.distance);
+  else Serial.println("Trip reset. Pending rolls cleared.");
+}
+
+void toggleWatch() {
+  if (rolling || rolls.first) { Serial.println("Complete or cancel rolls first."); return; }
+  if (watch.enabled) { watch=MotionWatch{}; Serial.println("Motion watch off."); }
+  else {
+    Wheel w=readWheel();
+    watch.begin(micros(),w);
+    Serial.println("Motion expected. Use m to turn off.");
+  }
+}
 
 bool validCal(const Calibration &c) {
   for (int i = 0; i < N; ++i)
@@ -92,6 +180,7 @@ void capture(bool paint) {
 }
 
 void toggleArm() {
+  if (rolling || rolls.first) { Serial.println("Finish calibration or cancel with r."); return; }
   if (armed) { idle(); return; }
   sensors.read(raw);
   float pos;
@@ -127,6 +216,12 @@ void setup() {
   pwmOK = ledcAttach(servoPin, 50, 16);
   steer(centerUs);
   storageOK = settings.begin("rallypacer", false);
+  float savedWheel=storageOK ? settings.getFloat("wheel_m",0) : 0;
+  if (Wheel::valid(savedWheel)) { wheel.configure(savedWheel); wheelCalibrated=true; }
+  else Serial.println("Using provisional 104 mm circumference. Calibrate before use.");
+  pinMode(hallPin,INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(hallPin),hallEdge,FALLING);
+  Serial.println("d20+newline=20 m (default 10) b=calibrate u=wear c=end roll r=reset/cancel m=motion watch");
   calibrated = storageOK && settings.getBytesLength("surfaces") == sizeof(cal) &&
                settings.getBytes("surfaces", &cal, sizeof(cal)) == sizeof(cal) && validCal(cal);
   Serial.println("p=paint t=track a=arm/disarm x=center v=telemetry");
@@ -135,7 +230,21 @@ void setup() {
 
 void loop() {
   if (Serial.available()) {
-    switch (Serial.read()) {
+    char key=Serial.read();
+    if (enteringDistance) {
+      if (key>='0' && key<='9') {
+        if (inputMeters<=400) inputMeters=inputMeters*10+(key-'0');
+      } else {
+        enteringDistance=false;
+        if ((key=='\r' || key=='\n') && rolls.setDistance(inputMeters))
+          Serial.printf("Reference %u m.\n",rolls.distance);
+        else Serial.println("Invalid distance. Previous reference retained.");
+        if (key=='x') idle();
+      }
+    } else switch (key) {
+      case 'm': toggleWatch(); break;
+      case 'd': case 'u':
+      case 'b': case 'c': case 'r': wheelCommand(key); break;
       case 'p': capture(true); break;
       case 't': capture(false); break;
       case 'a': toggleArm(); break;
@@ -147,6 +256,10 @@ void loop() {
   unsigned long now = millis();
   if (now-lastFrame < frameMs) { delay(1); return; }
   lastFrame = now;
+  Wheel trip=readWheel();
+  bool previousFault=watch.fault;
+  watch.check(micros(),trip);
+  if (!previousFault && watch.fault) Serial.println("Missing wheel pulses. Check motion and sensor. Radio controls throttle.");
   sensors.read(raw);
   float pos = 0;
   bool visible = edge(pos);
@@ -163,6 +276,10 @@ void loop() {
   digitalWrite(lightPin, armed || (lost && (now/125)%2));
   if (telemetry && now-lastPrint >= 200) {
     lastPrint = now;
+    Serial.printf("watch=%s rejected=%lu raw=%.3f m/s ",watch.fault?"FAULT":watch.enabled?"on":"off",
+                  (unsigned long)trip.rejected,trip.rawSpeed());
+    Serial.printf("pulses=%lu rpm=%.1f speed=%.3f m/s trip=%.3f m | ",
+                  (unsigned long)trip.count,trip.rpm(),trip.speed(),trip.meters());
     for (uint16_t value : raw) Serial.printf("%u ", unsigned(value));
     Serial.printf("| edge=%d offset=%.2f servo=%d armed=%d\n", visible,pos,steering,armed);
   }
