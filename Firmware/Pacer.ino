@@ -1,7 +1,8 @@
 // LaTrax Rally, classic ESP32-WROOM-32. Arduino-ESP32 3.x.
-// Install QTRSensors 4.x by Pololu. ESC stays on stock radio channel 2.
+// Install QTRSensors 4.x by Pololu. See Hardware.h before connecting anything.
 #include <Arduino.h>
-#include "Wheel_calc.h"
+#include "PacePreview.h"
+PacePreview preview;
 #include <Preferences.h>
 #include <QTRSensors.h>
 #include <algorithm>
@@ -106,6 +107,7 @@ void wheelCommand(char key) {
 }
 
 void toggleWatch() {
+  preview.reset();
   if (rolling || rolls.first) { Serial.println("Complete or cancel rolls first."); return; }
   if (watch.enabled) { watch=MotionWatch{}; Serial.println("Motion watch off."); }
   else {
@@ -191,7 +193,7 @@ void toggleArm() {
   lost = false;
   armed = true;
   lastGood = millis();
-  Serial.println("Steering armed. Radio controls throttle.");
+  Serial.println("Steering armed. Check drive mode.");
 }
 
 void pollButton() {
@@ -204,6 +206,8 @@ void pollButton() {
     if (stable == LOW) toggleArm();
   }
 }
+
+#include "Drive.h"
 
 void setup() {
   Serial.begin(115200);
@@ -224,14 +228,16 @@ void setup() {
   Serial.println("d20+newline=20 m (default 10) b=calibrate u=wear c=end roll r=reset/cancel m=motion watch");
   calibrated = storageOK && settings.getBytesLength("surfaces") == sizeof(cal) &&
                settings.getBytes("surfaces", &cal, sizeof(cal)) == sizeof(cal) && validCal(cal);
-  Serial.println("p=paint t=track a=arm/disarm x=center v=telemetry");
+  Serial.println("p=paint t=track a=arm/disarm x=center v=telemetry m=motion watch 1/2/3=60/80/100s preview");
+  setupDrive();
   Serial.println(calibrated ? "Saved calibration loaded." : "Calibration required.");
 }
 
 void loop() {
   if (Serial.available()) {
     char key=Serial.read();
-    if (enteringDistance) {
+    if (drive.phase!=Cruise::OFF) { if(key=='x') idle(); }
+    else if (enteringDistance) {
       if (key>='0' && key<='9') {
         if (inputMeters<=400) inputMeters=inputMeters*10+(key-'0');
       } else {
@@ -242,6 +248,11 @@ void loop() {
         if (key=='x') idle();
       }
     } else switch (key) {
+      case '1': case '2': case '3':
+        preview.lap=60+20*(key-'1');
+        preview.reset();
+        Serial.printf("Preview %u s/400 m. Check drive mode.\n",preview.lap);
+        break;
       case 'm': toggleWatch(); break;
       case 'd': case 'u':
       case 'b': case 'c': case 'r': wheelCommand(key); break;
@@ -255,11 +266,13 @@ void loop() {
   pollButton();
   unsigned long now = millis();
   if (now-lastFrame < frameMs) { delay(1); return; }
+  uint32_t elapsed=now-lastFrame;
   lastFrame = now;
   Wheel trip=readWheel();
   bool previousFault=watch.fault;
   watch.check(micros(),trip);
-  if (!previousFault && watch.fault) Serial.println("Missing wheel pulses. Check motion and sensor. Radio controls throttle.");
+  preview.update(trip,watch,wheelCalibrated,elapsed);
+  if (!previousFault && watch.fault) Serial.println("Missing wheel pulses. Check motion and sensor. Check drive mode.");
   sensors.read(raw);
   float pos = 0;
   bool visible = edge(pos);
@@ -270,12 +283,16 @@ void loop() {
     } else if (now-lastGood >= graceMs) {
       idle();
       lost = true;
-      Serial.println("Edge lost. Brake on the radio. Reposition and re-arm.");
+      Serial.println("Edge lost. Release trigger. Reposition and re-arm.");
     }
   }
+  driveFrame(trip,visible,now,elapsed);
   digitalWrite(lightPin, armed || (lost && (now/125)%2));
   if (telemetry && now-lastPrint >= 200) {
     lastPrint = now;
+    Serial.printf("lap=%us target=%.3f m/s ",preview.lap,preview.target());
+    if (preview.ready) Serial.printf("preview=%+.2f pp ",preview.correction);
+    else Serial.print("preview=inactive ");
     Serial.printf("watch=%s rejected=%lu raw=%.3f m/s ",watch.fault?"FAULT":watch.enabled?"on":"off",
                   (unsigned long)trip.rejected,trip.rawSpeed());
     Serial.printf("pulses=%lu rpm=%.1f speed=%.3f m/s trip=%.3f m | ",
