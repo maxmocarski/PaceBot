@@ -3,6 +3,7 @@
 #include <WiFi.h>
 #include <WebServer.h>
 #include "Page.h"
+#include "Lap.h"
 struct Request { char op; int lap; unsigned id; uint32_t at; };
 struct Status { char data[960]; };
 QueueHandle_t commands, reports;
@@ -30,7 +31,7 @@ bool startWeb(Preferences &prefs,bool storage){
   });
   web.on("/do",HTTP_POST,[]{
     if(web.hostHeader()!="192.168.4.1" || web.header("X-PaceBot")!="1"){web.send(403);return;}
-    Request r{web.arg("op")[0],int(web.arg("lap").toInt()),unsigned(web.arg("id").toInt()),millis()};
+    Request r{web.arg("op")[0],parseLap(web.arg("lap").c_str()),unsigned(web.arg("id").toInt()),millis()};
     if(r.op=='x'){xQueueReset(commands);xQueueSendToFront(commands,&r,0);}
     else if(!xQueueSend(commands,&r,0)){web.send(503);return;}
     web.send(202,"text/plain","queued");
