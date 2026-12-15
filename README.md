@@ -15,9 +15,16 @@ On a 400 m repeat, I’d want it to tell me when to go and give me someone to ra
 ## Wiring Mermaid chart
 <img width="3868" height="555" alt="wiring" src="https://github.com/user-attachments/assets/52a83c81-eada-4e86-85dd-abb4d20e8e4b" />
 
+## How it works
+
+- Seven reflectance sensors locate one edge of the paint. The steering loop runs every 20 ms.
+- Four magnets pass a Hall sensor once each per wheel revolution. The firmware uses the time between pulses to estimate speed and the pulse count to estimate distance.
+- The controller interpolates between measured throttle settings and uses proportional and integral corrections. It budgets for acceleration once, with a maximum 2.5% increase in cruising speed. It doesn't chase every missed split.
+- The ESP32 hosts an offline control page. The planned drive mode requires the radio trigger and a browser heartbeat. A neutral command doesn't guarantee an immediate physical stop.
+
 ## CAD
 
-Open [PaceBot 1.3 in FreeCAD](CAD/PaceBot-1.3.FCStd) to edit the body, wheel layout, stock chassis reference, and angled rear light bar. The [1.3 STEP assembly](CAD/PaceBot-1.3.step) is for viewing in other CAD tools. The older [electronics assembly](CAD/PaceBot-Assembly.FCStd) and [original mount designs](CAD/Original-Mounts.FCStd) are still available.
+[View the 1.4 STEP assembly](CAD/1.4-PaceBot.step) or edit the [1.3 FreeCAD model](CAD/PaceBot-1.3.FCStd). The editable file is an earlier revision. The [electronics assembly](CAD/PaceBot-Assembly.FCStd) and [original mounts](CAD/Original-Mounts.FCStd) are also available.
 
 | Prototype print | How it fits |
 |---|---|
@@ -47,6 +54,6 @@ The perfboard is modeled as a 50 × 70 mm envelope. The body is a transparent ex
 | Soldering iron and materials | 1 | 0.00 | 0.00 |
 | Tax | 1 | 11.30 | 11.30 |
 | Shipping | 1 | 30.98 | 30.98 |
-| **Total** | | | **223.82** |
+| **Total** | | | **$239.83** |
 
 
