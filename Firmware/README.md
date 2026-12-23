@@ -43,4 +43,4 @@ g++ -std=c++17 -Wall -Wextra -IFirmware tests/pacing.cpp -o build/pacing
 ./build/pacing
 ```
 
-These assertions exercise lap parsing, Hall timing across timer wraparound, roll calibration, throttle interpolation and stop conditions. They do not validate the ESP32 build, radio failsafe, physical braking or lap accuracy.
+# THIS ALL MUST BE DOUBLE CHECKED!!!
